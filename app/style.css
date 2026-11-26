@@ -1,0 +1,145 @@
+/* Rumah Tangga — palet hangat: hijau tua, krem, aksen kuning sawo.
+   Tanpa webfont, tanpa jaringan: hanya font sistem. */
+:root {
+  --green: #1d4d3b;
+  --green-dark: #143627;
+  --green-soft: #e7efe9;
+  --cream: #faf6ee;
+  --paper: #fffdf7;
+  --ink: #22301f;
+  --muted: #5f6b5c;
+  --line: #e5e0d3;
+  --amber: #b45309;
+  --amber-soft: #fdf0d5;
+  --red: #b91c1c;
+  --red-soft: #fdecec;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--green); }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0.2em 0 0.4em; color: var(--green-dark); }
+h2 { font-size: 1.2rem; margin: 0 0 0.6em; color: var(--green-dark); }
+h3 { font-size: 1.05rem; margin: 0 0 0.3em; color: var(--green-dark); }
+p { margin: 0 0 0.8em; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+
+/* Bilah atas */
+.topbar { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 10; }
+.topbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.brand strong { display: block; font-size: 1.15rem; line-height: 1.1; }
+.brand-sub { display: block; font-size: 0.8rem; color: #cfe3d4; }
+.brand-mark { font-size: 1.5rem; background: var(--amber); color: #fff; width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+.nav a { color: #dcebe0; text-decoration: none; padding: 7px 11px; border-radius: 8px; font-size: 0.95rem; }
+.nav a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.nav a[aria-current="page"] { background: #fff; color: var(--green-dark); font-weight: 700; }
+
+main { padding-top: 20px; padding-bottom: 32px; }
+.hero { margin-bottom: 18px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+.lede { font-size: 1.08rem; color: #3c4a3a; max-width: 62ch; }
+
+/* Kartu angka */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.card-label { font-size: 0.85rem; color: var(--muted); margin: 0 0 2px; }
+.card-num { font-size: 1.45rem; font-weight: 800; color: var(--green-dark); margin: 0 0 2px; white-space: nowrap; }
+.card-sub { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+/* Vonis */
+.verdict { border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px; border: 1px solid var(--line); }
+.verdict h2 { margin-bottom: 4px; }
+.verdict p { margin: 0; }
+.verdict-good { background: var(--green-soft); border-color: #bcd6c2; }
+.verdict-warn { background: var(--amber-soft); border-color: #f0d9a8; }
+.verdict-bad { background: var(--red-soft); border-color: #f3c2c2; }
+
+/* Panel + tata letak dua kolom */
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+.split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-bottom: 16px; }
+.split .panel { margin-bottom: 0; }
+.legend { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 0.92rem; }
+.legend li { display: flex; gap: 6px; align-items: baseline; }
+.legend strong { margin-left: auto; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.donut-center-num { font-size: 15px; font-weight: 800; fill: var(--green-dark); }
+.donut-center-lab { font-size: 10px; fill: var(--muted); }
+.bar-label { font-size: 11px; fill: var(--ink); }
+.bar-value { font-size: 11px; fill: var(--muted); }
+
+/* Tabel */
+.table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.table th, .table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table td:last-child, .table th:last-child { text-align: right; }
+.table input[type="number"] { width: 130px; }
+.over { color: var(--red); font-weight: 700; }
+
+/* Formulir + tombol */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: end; }
+.form-grid label { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 600; color: var(--green-dark); }
+input, select { font: inherit; padding: 9px 10px; border: 1px solid #c9c2ae; border-radius: 9px; background: #fff; color: var(--ink); width: 100%; }
+input:focus, select:focus { outline: 3px solid #f0d9a8; border-color: var(--amber); }
+.btn { background: var(--green); color: #fff; border: 0; border-radius: 9px; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.btn:hover { background: var(--green-dark); }
+.btn-small { background: var(--green-soft); color: var(--green-dark); border: 1px solid #bcd6c2; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.btn-small:hover { background: #d5e5da; }
+.btn-small.paid { background: var(--green); color: #fff; border-color: var(--green); }
+.actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+.filters { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-bottom: 10px; }
+.filters label { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 600; }
+.filters select { width: auto; min-width: 170px; }
+.filter-total { margin: 0 0 0 auto; align-self: center; }
+
+/* Anggaran */
+.budget-total { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; background: var(--green-soft); }
+.budget-total.ok { background: var(--green-soft); }
+.budget-total.under { background: var(--amber-soft); }
+.budget-total.over { background: var(--red-soft); }
+.budget-total .card-num { font-size: 1.25rem; }
+input[type="range"] { width: 150px; padding: 0; accent-color: var(--green); }
+
+/* Target tabungan */
+.goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.goal-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.goal-nums { margin: 6px 0; }
+.progress { height: 12px; background: #e9e4d6; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress-fill { height: 100%; background: var(--green); border-radius: 999px; }
+
+/* Daftar */
+.tips { margin: 0; padding-left: 20px; }
+.tips li { margin-bottom: 8px; }
+.rank { list-style: none; padding: 0; margin: 0; }
+.rank li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rank-num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-right: 8px; }
+
+/* Kaki */
+.footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--muted); font-size: 0.92rem; }
+
+/* Telepon: satu kolom */
+@media (max-width: 760px) {
+  h1 { font-size: 1.4rem; }
+  .card-num { font-size: 1.2rem; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .goal-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .budget-total { grid-template-columns: 1fr; }
+  .nav { margin-left: 0; }
+  .table { display: block; overflow-x: auto; }
+  .legend { grid-template-columns: 1fr; }
+  .filter-total { margin-left: 0; }
+  input[type="range"] { width: 110px; }
+}
